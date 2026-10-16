@@ -67,7 +67,12 @@
 >
 	{#if linkToProject}
 		<!-- Linked thumbnails make carousel and grid cards easy to open from the image. -->
-		<a href={projectHref} class="block border-b border-gray-300">
+		<a
+			href={projectHref}
+			class="block border-b border-gray-300"
+			target="_blank"
+			rel="noopener noreferrer"
+		>
 			<img
 				alt={cardTitle}
 				src={project.thumbnail}
@@ -87,7 +92,7 @@
 	<!-- Card body keeps descriptive content above optional tags and footer metadata. -->
 	<div class={bodyClass}>
 		{#if linkToProject}
-			<a href={projectHref} class="hover:underline">
+			<a href={projectHref} class="hover:underline" target="_blank" rel="noopener noreferrer">
 				<h2 class={titleClass}>{cardTitle}</h2>
 			</a>
 		{:else}
