@@ -42,7 +42,7 @@
 	},
 	"type": "module",
 	"engines": {
-		"node": ">=24"
+		"node": "24.x"
 	},
 	"dependencies": {
 		"@sveltejs/adapter-vercel": "^6.3.2",
