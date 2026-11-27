@@ -6,8 +6,16 @@
  */
 
 import { error } from '@sveltejs/kit';
-import type { PageServerLoad } from './$types';
+import type { EntryGenerator, PageServerLoad } from './$types';
 import type { BlogPost } from '$lib/utils/definitions';
+import { getAllPosts } from '../_data';
+
+// Posts are static markdown, so each one is rendered to HTML at build time and served from the CDN.
+export const prerender = true;
+
+// List every post explicitly so prerendering does not depend on the crawler finding archive links.
+export const entries: EntryGenerator = () =>
+	getAllPosts().map((post) => ({ slug: String(post.id) }));
 
 const blogModules = import.meta.glob('/src/routes/**/index.md', { eager: true });
 

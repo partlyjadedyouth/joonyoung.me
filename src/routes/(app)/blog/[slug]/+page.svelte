@@ -1,23 +1,44 @@
 <!--
 	+page.svelte
 	Renders an individual blog post route. It receives post metadata from the server,
-	dynamically imports the matching markdown body, and enhances rendered markdown with
+	receives the matching markdown body from the universal load function, and enhances rendered markdown with
 	consistent spacing, link styling, image borders, and click-to-fullscreen images.
 -->
 
 <script lang="ts">
 	import type { PageData } from './$types';
-	import type { Component } from 'svelte';
 
 	// Route data includes the slug and frontmatter for the resolved blog post.
 	let { data }: { data: PageData } = $props();
 	let post = $derived(data.post);
-	let slug = $derived(data.slug);
 
-	const blogModules = import.meta.glob('/src/routes/**/index.md');
-	let Content = $state<Component | null>(null);
-	let contentError = $state<Error | null>(null);
-	let isLoading = $state(false);
+	// Absolute URLs use the production origin, matching the canonical link in the root layout.
+	const SITE_URL = 'https://joonyoung.me';
+	const AUTHOR = { '@type': 'Person', name: 'Joonyoung Park', url: `${SITE_URL}/about` };
+
+	let url = $derived(`${SITE_URL}/blog/${data.slug}`);
+	let description = $derived(post.description || `${post.title}. A post by Joonyoung Park.`);
+	let modified = $derived(post.updated || post.date);
+
+	// BlogPosting structured data lets search engines show the date and author with the result.
+	// Escaping "<" keeps post text from closing the inline script element early.
+	let jsonLd = $derived(
+		JSON.stringify({
+			'@context': 'https://schema.org',
+			'@type': 'BlogPosting',
+			headline: post.title,
+			description,
+			datePublished: post.date,
+			dateModified: modified,
+			inLanguage: post.lang || 'ko',
+			author: AUTHOR,
+			mainEntityOfPage: url,
+			url
+		}).replace(/</g, '\\u003c')
+	);
+
+	// The markdown body is resolved in the universal load function so it is server-rendered.
+	let Content = $derived(data.Content);
 	let postContainerEl = $state<HTMLDivElement | null>(null);
 
 	// Markdown child nodes are padded unless the node wraps an image, which gets centered instead.
@@ -119,36 +140,6 @@
 		alignImageCaptionsCenter();
 	}
 
-	// Dynamically import only the markdown component matching the current blog slug.
-	$effect(() => {
-		const modulePath = `/src/routes/(app)/blog/(content)/${slug}/index.md`;
-		const loader = blogModules[modulePath];
-		Content = null;
-		contentError = null;
-		isLoading = true;
-
-		if (!loader) {
-			contentError = new Error('Post content not found');
-			isLoading = false;
-			return;
-		}
-
-		loader()
-			.then((module) => {
-				Content = (module as { default: Component }).default;
-			})
-			.catch((error) => {
-				contentError = error as Error;
-			})
-			.finally(() => {
-				isLoading = false;
-			});
-
-		return () => {
-			cleanup();
-		};
-	});
-
 	// Watch the markdown container because the dynamic component renders asynchronously.
 	$effect(() => {
 		if (!postContainerEl) {
@@ -171,31 +162,96 @@
 
 <svelte:head>
 	<title>{post.title}</title>
-	<meta
-		name="description"
-		content={post.description || `${post.title} — a post by Joonyoung Park.`}
-	/>
+	<meta name="description" content={description} />
+
+	<!-- Open Graph tags drive link previews in messengers and social feeds. -->
+	<meta property="og:type" content="article" />
+	<meta property="og:site_name" content="joonyoung park" />
+	<meta property="og:title" content={post.title} />
+	<meta property="og:description" content={description} />
+	<meta property="og:url" content={url} />
+	<meta property="og:locale" content={(post.lang || 'ko') === 'ko' ? 'ko_KR' : 'en_US'} />
+	<meta property="article:published_time" content={post.date} />
+	<meta property="article:modified_time" content={modified} />
+	<meta name="twitter:card" content="summary" />
+
+	{@html `<script type="application/ld+json">${jsonLd}</script>`}
 </svelte:head>
 
 <!-- Blog post header centers the title and date before the rendered markdown body. -->
-<section class="flex flex-col items-center py-20">
-	<p class="font-biryani font-semibold text-3xl text-center">{post.title}</p>
-	<p class="font-ibm mt-1 text-lg">{post.date}</p>
+<article class="flex flex-col items-center py-20">
+	<h1 class="font-biryani font-semibold text-3xl text-center">{post.title}</h1>
+	<time datetime={post.date} class="font-ibm mt-1 text-lg">{post.date}</time>
 
 	<div class="mt-5 font-ibm">
-		<!-- Markdown body provides loading, error, and success states for the dynamic import. -->
+		<!-- Markdown body renders through the component resolved by the route load function. -->
 		<div
-			class="font-light hyphenate flex flex-col space-y-5"
+			class="font-light hyphenate break-keep flex flex-col space-y-5"
 			id="post-container"
 			bind:this={postContainerEl}
 		>
-			{#if isLoading}
-				<p class="text-sm text-gray-500">Loading content...</p>
-			{:else if contentError}
-				<p class="text-sm text-gray-500">Failed to load content.</p>
-			{:else if Content}
-				<Content />
-			{/if}
+			<Content />
 		</div>
 	</div>
-</section>
+</article>
+
+<style>
+	/*
+		Tailwind preflight resets headings, lists, and blockquotes, so long-form markdown needs
+		explicit typography. ID-scoped selectors outrank the utility classes added at runtime.
+	*/
+	#post-container :global(h2) {
+		font-size: 1.5rem;
+		font-weight: 600;
+		margin-top: 3rem;
+	}
+
+	#post-container :global(h3) {
+		font-size: 1.25rem;
+		font-weight: 500;
+		margin-top: 2rem;
+	}
+
+	#post-container :global(h4) {
+		font-size: 1.125rem;
+		font-weight: 500;
+		margin-top: 1.5rem;
+	}
+
+	#post-container :global(strong) {
+		font-weight: 600;
+	}
+
+	#post-container :global(ul) {
+		list-style: disc;
+		padding-left: 1.5rem;
+	}
+
+	#post-container :global(ol) {
+		list-style: decimal;
+		padding-left: 1.5rem;
+	}
+
+	#post-container :global(blockquote) {
+		border-left: 4px solid #9ca3af;
+		background-color: #f9fafb;
+		border-radius: 0.25rem;
+		padding: 0.75rem 1rem;
+	}
+
+	#post-container :global(blockquote > * + *) {
+		margin-top: 0.5rem;
+	}
+
+	/* Match the sm:px-10 indent that other top-level markdown blocks receive. */
+	@media (min-width: 640px) {
+		#post-container > :global(blockquote) {
+			margin-inline: 2.5rem;
+		}
+
+		#post-container > :global(ul),
+		#post-container > :global(ol) {
+			padding-left: 4rem;
+		}
+	}
+</style>

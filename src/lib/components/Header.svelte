@@ -2,7 +2,7 @@
 	Header.svelte
 	Provides the global navigation bar for the main app routes. It reads the current
 	SvelteKit page store so the active route can be underlined while preserving simple
-	text links for home, about, and projects.
+	text links for home, about, projects, and blog.
 -->
 
 <script>
@@ -23,9 +23,9 @@
 			<p class="hover:font-medium" class:underline={$page.url.pathname.includes('/projects')}>
 				<a href="/projects">projects</a>
 			</p>
-			<!-- <p class="hover:font-medium" class:underline={$page.url.pathname.includes('/blog')}>
+			<p class="hover:font-medium" class:underline={$page.url.pathname.includes('/blog')}>
 				<a href="/blog">blog</a>
-			</p> -->
+			</p>
 		</div>
 	</div>
 </header>

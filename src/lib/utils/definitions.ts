@@ -21,6 +21,10 @@ export interface BlogPost {
 	id: string;
 	date: string;
 	title: string;
-	description: string;
-	thumbnail?: string;
+	// Search-snippet and link-preview summary; not shown on archive cards.
+	description?: string;
+	// Last substantive revision (YYYY-MM-DD); falls back to date for dateModified.
+	updated?: string;
+	// BCP 47 language of the post body; defaults to 'ko' when omitted.
+	lang?: string;
 }

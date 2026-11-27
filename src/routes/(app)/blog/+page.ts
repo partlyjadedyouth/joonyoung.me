@@ -7,6 +7,9 @@
 
 import { getAllPosts } from './_data';
 
+// The archive only changes when posts change, so it is rendered once at build time.
+export const prerender = true;
+
 export function load() {
 	// Returned posts are already sorted newest-first by the shared data helper.
 	return { posts: getAllPosts() };

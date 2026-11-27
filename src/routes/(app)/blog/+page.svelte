@@ -25,14 +25,11 @@
 <section class="py-20">
 	<h1 class="font-ibm font-medium text-2xl mb-5">BLOG</h1>
 
-	<!-- Each BlogContainer owns its own link target and optional thumbnail display. -->
+	<!-- Each BlogContainer owns its own link target. -->
 	{#each posts as post}
-		<BlogContainer
-			id={post.id}
-			date={post.date}
-			title={post.title}
-			description={post.description}
-			thumbnail={post.thumbnail}
-		/>
+		<BlogContainer id={post.id} date={post.date} title={post.title} />
+	{:else}
+		<!-- Empty state keeps the archive meaningful before the first post is published. -->
+		<p class="font-ibm font-light text-sm text-gray-500">No posts yet. Stay tuned!</p>
 	{/each}
 </section>
