@@ -104,10 +104,10 @@
 
 	<!-- Education section lists degree history in reverse chronological order. -->
 	<section class="mt-10 font-ibm">
-		<h1 class="text-2xl font-medium cv-indent">EDUCATION</h1>
+		<h1 class="text-xl md:text-2xl font-medium cv-indent">EDUCATION</h1>
 		<!-- KAIST -->
 		<div class="cv-entry mt-2">
-			<div class="cv-date">Feb 2025 -<br />Present</div>
+			<div class="cv-date">Feb 2025 - <br />Present</div>
 			<div>
 				<div>
 					<b class="font-medium">
@@ -136,7 +136,7 @@
 		</div>
 		<!-- SNU -->
 		<div class="cv-entry mt-3">
-			<div class="cv-date">Mar 2017 -<br />Feb 2025 *</div>
+			<div class="cv-date">Mar 2017 - <br />Feb 2025 *</div>
 			<div>
 				<div>
 					<b class="font-medium">
@@ -161,10 +161,10 @@
 
 	<!-- Research and work experience section summarizes lab and industry roles. -->
 	<section class="mt-10 font-ibm">
-		<h1 class="text-2xl font-medium cv-indent">RESEARCH & WORK EXPERIENCE</h1>
+		<h1 class="text-xl md:text-2xl font-medium cv-indent">RESEARCH & WORK EXPERIENCE</h1>
 
 		<div class="cv-entry mt-2">
-			<div class="cv-date">Jan 2024 -<br />Dec 2024</div>
+			<div class="cv-date">Jan 2024 - <br />Dec 2024</div>
 			<div>
 				<div>
 					<a href="http://hcid.snu.ac.kr/" target="_blank" rel="noopener noreferrer">
@@ -186,7 +186,7 @@
 		</div>
 
 		<div class="cv-entry mt-3">
-			<div class="cv-date">Jul 2019 -<br />Aug 2019</div>
+			<div class="cv-date">Jul 2019 - <br />Aug 2019</div>
 			<div>
 				<div>
 					<b class="font-medium hover:underline">
@@ -202,7 +202,7 @@
 
 	<!-- Publications show the year in the date column on the first entry of each year only. -->
 	<section class="mt-10 font-ibm">
-		<h1 class="text-2xl font-medium cv-indent">PUBLICATIONS</h1>
+		<h1 class="text-xl md:text-2xl font-medium cv-indent">PUBLICATIONS</h1>
 
 		<!--
 			Spacing follows the rest of the page: 8px below the section heading, 12px between
@@ -211,7 +211,9 @@
 		{#each sortedPublicationYears as year, yearIndex}
 			{#each groupedPublications[year] as publication, index}
 				<div class="cv-entry {index > 0 ? 'mt-3' : yearIndex === 0 ? 'mt-2' : 'mt-5'}">
-					<div class="cv-date">{index === 0 ? year : ''}</div>
+					<div class="cv-date cv-year {index === 0 ? 'pb-0.5 md:pb-0' : ''}">
+						{index === 0 ? year : ''}
+					</div>
 					<div>
 						<!-- Titles become external links only when the publication data includes an href. -->
 						{#if publication.href}
@@ -248,13 +250,13 @@
 
 	<!-- Teaching section separates mentoring and course-assistant responsibilities. -->
 	<section class="mt-10 font-ibm">
-		<h1 class="text-2xl font-medium cv-indent">TEACHING EXPERIENCE</h1>
+		<h1 class="text-xl md:text-2xl font-medium cv-indent">TEACHING EXPERIENCE</h1>
 
 		<!-- Mentor: dated per mentee under the role heading, like the course rows below. -->
 		<div class="cv-indent mt-2">
 			<b class="font-medium">Graduate Mentor for URP Program, </b> KAIST
 		</div>
-		<div class="cv-entry mt-1">
+		<div class="cv-entry mt-2 md:mt-1">
 			<div class="cv-date">Spring 2026</div>
 			<div class="font-light text-sm italic">Mentee: Hyunji Huh (ID KAIST)</div>
 		</div>
@@ -263,15 +265,15 @@
 		<div class="cv-indent mt-3">
 			<b class="font-medium">Graduate Teaching Assistant, </b> KAIST
 		</div>
-		<div class="cv-entry mt-1">
+		<div class="cv-entry mt-2 md:mt-1">
 			<div class="cv-date">Fall 2026</div>
 			<div class="font-light text-sm">Special Issues in Entrepreneurship & Innovation (KEI580)</div>
 		</div>
-		<div class="cv-entry mt-1">
-			<div class="cv-date">Spring 2025 -<br />Spring 2026</div>
+		<div class="cv-entry mt-2 md:mt-1">
+			<div class="cv-date">Spring 2025 - <br />Spring 2026</div>
 			<div class="font-light text-sm">Design Thinking for Startup (KEI560)</div>
 		</div>
-		<div class="cv-entry mt-1">
+		<div class="cv-entry mt-2 md:mt-1">
 			<div class="cv-date">Fall 2025</div>
 			<div class="font-light text-sm">Photo Techniques (ID218)</div>
 		</div>
@@ -279,17 +281,17 @@
 
 	<!-- Academic service section records reviewing work without adding extra visual weight. -->
 	<section class="mt-10 font-ibm">
-		<h1 class="text-2xl font-medium cv-indent">ACADEMIC SERVICES</h1>
+		<h1 class="text-xl md:text-2xl font-medium cv-indent">ACADEMIC SERVICES</h1>
 
 		<!-- Reviewer -->
 		<h2 class="font-medium mt-2 cv-indent">Reviewer</h2>
-		<div class="cv-entry mt-1">
+		<div class="cv-entry mt-2 md:mt-1">
 			<div class="cv-date">2025 - 2027</div>
 			<div class="font-light text-sm">
 				ACM Conference on Human Factors in Computing Systems (CHI)
 			</div>
 		</div>
-		<div class="cv-entry mt-1">
+		<div class="cv-entry mt-2 md:mt-1">
 			<div class="cv-date">2025 - 2026</div>
 			<div class="font-light text-sm">ACM Designing Interactive Systems (DIS)</div>
 		</div>
@@ -297,7 +299,7 @@
 
 	<!-- Awards and honors section lists recognitions with short explanatory subtitles. -->
 	<section class="mt-10 font-ibm">
-		<h1 class="text-2xl font-medium cv-indent">AWARDS & HONORS</h1>
+		<h1 class="text-xl md:text-2xl font-medium cv-indent">AWARDS & HONORS</h1>
 
 		<div class="cv-entry mt-2">
 			<div class="cv-date">2026</div>
@@ -335,40 +337,69 @@
 
 <style>
 	/*
-	 * Date column layout. On narrow screens the column sits inside the page column.
-	 * From md up there is enough side margin (max-w-xl + 2 × 6rem fits in 768px), so the
-	 * wrapper shifts left by the column width: dates hang in the left margin while
-	 * headings and entry content stay aligned with the rest of the site.
+	 * Mobile first: a side date column would leave too little width for the entries, so
+	 * below md each entry stacks vertically with its date on a small line underneath
+	 * (flex `order` moves it below without changing the markup), ranges stay on one line,
+	 * and nothing is indented.
 	 */
-	.cv {
-		--date-col: 5rem;
+	.cv-entry {
+		display: flex;
+		flex-direction: column;
 	}
 
+	.cv-date {
+		order: 1;
+		margin-top: 0.125rem;
+		font-size: 0.75rem;
+		line-height: 1rem;
+		font-weight: 200;
+	}
+
+	/* Publication years label a group of papers rather than one entry, so they stay on top. */
+	.cv-year {
+		order: 0;
+		margin-top: 0;
+	}
+
+	.cv-date br {
+		display: none;
+	}
+
+	/*
+	 * From md up there is enough side margin (max-w-xl + 2 × 6rem fits in 768px), so dates
+	 * move into a right-aligned column that hangs in the left margin: the wrapper shifts left
+	 * by the column width while headings and entry content stay aligned with the rest of
+	 * the site.
+	 */
 	@media (min-width: 768px) {
 		.cv {
 			--date-col: 6rem;
 			margin-left: calc(-1 * var(--date-col));
 		}
-	}
 
-	/* Content that has no date of its own (headings, the contact block) lines up with entry content. */
-	.cv-indent {
-		margin-left: var(--date-col);
-	}
+		/* Content that has no date of its own (headings, the contact block) lines up with entry content. */
+		.cv-indent {
+			margin-left: var(--date-col);
+		}
 
-	/* Baseline alignment keeps the small date text level with the first line of the entry. */
-	.cv-entry {
-		display: grid;
-		grid-template-columns: var(--date-col) minmax(0, 1fr);
-		align-items: baseline;
-	}
+		/* Baseline alignment keeps the small date text level with the first line of the entry. */
+		.cv-entry {
+			display: grid;
+			grid-template-columns: var(--date-col) minmax(0, 1fr);
+			align-items: baseline;
+		}
 
-	.cv-date {
-		padding-right: 1rem;
-		text-align: right;
-		font-size: 0.75rem;
-		line-height: 1rem;
-		font-weight: 200;
-		white-space: nowrap;
+		.cv-date {
+			order: 0;
+			margin-top: 0;
+			padding-right: 1rem;
+			text-align: right;
+			white-space: nowrap;
+		}
+
+		/* Ranges wrap onto two lines in the narrow column. */
+		.cv-date br {
+			display: inline;
+		}
 	}
 </style>
