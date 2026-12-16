@@ -237,7 +237,7 @@
 						<div class="font-light text-sm">{publication.venue}</div>
 						{#if publication.award}
 							<!-- Award callout appears inline with an icon for recognized papers. -->
-							<div class="font-regular text-sm flex items-center gap-1">
+							<div class="font-normal text-sm flex items-center gap-1">
 								<img src={awardIcon} alt="Award" class="h-4" />
 								<span>{publication.award}</span>
 							</div>
@@ -258,7 +258,7 @@
 		</div>
 		<div class="cv-entry mt-2 md:mt-1">
 			<div class="cv-date">Spring 2026</div>
-			<div class="font-light text-sm italic">Mentee: Hyunji Huh (ID KAIST)</div>
+			<div class="font-light text-sm">Mentee: Hyunji Huh (ID KAIST)</div>
 		</div>
 
 		<!-- Teaching assistant: one dated line per course under a shared role heading. -->
