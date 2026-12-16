@@ -1,3 +1,8 @@
+import defaultTheme from 'tailwindcss/defaultTheme';
+
+// Latin fonts above have no Hangul glyphs; Korean text falls through to Pretendard.
+const korean = ['"Pretendard Variable"', 'sans-serif'];
+
 const spacingScale = [
 	'0',
 	'0.5',
@@ -117,13 +122,14 @@ export default {
 	theme: {
 		extend: {
 			fontFamily: {
-				mono: ['"JetBrains Mono"', 'monospace'],
-				barlow: ['Barlow'],
-				biryani: ['Biryani'],
-				montserrat: ['Montserrat'],
-				roboto: ['Roboto'],
-				neue: ['Helvetica Neue'],
-				ibm: ['IBM Plex Sans']
+				sans: ['"Pretendard Variable"', ...defaultTheme.fontFamily.sans],
+				mono: ['"JetBrains Mono"', '"Pretendard Variable"', 'monospace'],
+				barlow: ['Barlow', ...korean],
+				biryani: ['Biryani', ...korean],
+				montserrat: ['Montserrat', ...korean],
+				roboto: ['Roboto', ...korean],
+				neue: ['"Helvetica Neue"', ...korean],
+				ibm: ['"IBM Plex Sans"', ...korean]
 			}
 		}
 	},
