@@ -3,6 +3,8 @@
 	Renders the CV-style about page with contact details, education, experience,
 	publications, teaching, service, and awards. Publication data is grouped by year
 	in the script block so the markup can focus on section structure and styling.
+	Every dated entry uses a two-column layout: a right-aligned duration on the left
+	and the entry content on the right (see the .cv-* styles at the bottom).
 -->
 
 <script lang="ts">
@@ -12,7 +14,6 @@
 	import awardIcon from '#lib/images/award.png';
 	import LinkContainer from '#lib/components/LinkContainer.svelte';
 	import ObfuscatedEmail from '#lib/components/ObfuscatedEmail.svelte';
-	import HorizontalLine from '#lib/components/HorizontalLine.svelte';
 	import { PRIMARY_EMAIL_DOMAIN_CODES, PRIMARY_EMAIL_USER_CODES } from '#lib/data/contact.ts';
 	import { publications } from '#lib/data/publications.ts';
 
@@ -52,248 +53,322 @@
 	/>
 </svelte:head>
 
-<!-- Contact header gives visitors quick access to the CV, website, email, and LinkedIn profile. -->
-<section class="pt-20">
-	<!-- Name -->
-	<div class="flex">
-		<h1 class="font-mono text-2xl font-semibold mr-2">Joonyoung Park</h1>
-		<LinkContainer type="pdf" url="/pdfs/cv.pdf" />
-	</div>
+<!-- The .cv wrapper owns the date-column width; on wide screens it pulls the dates into the left margin. -->
+<div class="cv">
+	<!-- Contact header gives visitors quick access to the CV, website, email, and LinkedIn profile. -->
+	<section class="pt-20 cv-indent">
+		<!-- Name -->
+		<div class="flex">
+			<h1 class="font-mono text-2xl font-semibold mr-2">Joonyoung Park</h1>
+			<LinkContainer type="pdf" url="/pdfs/cv.pdf" />
+		</div>
 
-	<div class="flex flex-col">
-		<!-- Website -->
-		<a
-			href="https://joonyoung.me"
-			target="_blank"
-			rel="noopener noreferrer"
-			class="inline-flex items-end gap-x-1.5"
-		>
-			<img
-				alt="Browser icons created by kmg design - Flaticon"
-				src={browser}
-				class="w-5 h-5 align-middle"
-			/>
-			<span class="font-ibm hover:font-medium hover:underline">joonyoung.me</span>
-		</a>
-		<!-- Email -->
-		<ObfuscatedEmail
-			userCodes={PRIMARY_EMAIL_USER_CODES}
-			domainCodes={PRIMARY_EMAIL_DOMAIN_CODES}
-			className="inline-flex items-end gap-x-1.5"
-			let:email
-			let:isReady
-		>
-			<img alt="email" src={emailIcon} class="w-5 h-5 align-middle" />
-			<span class="font-ibm hover:font-medium hover:underline">{isReady ? email : 'Email'}</span>
-		</ObfuscatedEmail>
-		<!-- LinkedIn -->
-		<a
-			href="https://www.linkedin.com/in/joonyoung-park-487136185"
-			target="_blank"
-			rel="noopener noreferrer"
-			class="inline-flex items-start gap-x-1.5 mt-0.5"
-		>
-			<img alt="LinkedIn" src={linkedin} class="w-5 h-5 align-middle" />
-			<span class="font-ibm hover:font-medium hover:underline">Joonyoung Park</span>
-		</a>
-	</div>
-</section>
-
-<!-- Education section lists degree history in reverse chronological order. -->
-<section class="mt-10 font-ibm">
-	<h1 class="text-2xl font-medium">EDUCATION</h1>
-	<!-- KAIST -->
-	<div class="mt-2">
-		<b class="font-medium">
+		<div class="flex flex-col">
+			<!-- Website -->
 			<a
-				href="https://kaist.ac.kr"
+				href="https://joonyoung.me"
 				target="_blank"
 				rel="noopener noreferrer"
-				class="hover:underline"
+				class="inline-flex items-end gap-x-1.5"
 			>
-				KAIST
+				<img
+					alt="Browser icons created by kmg design - Flaticon"
+					src={browser}
+					class="w-5 h-5 align-middle"
+				/>
+				<span class="font-ibm hover:font-medium hover:underline">joonyoung.me</span>
 			</a>
-		</b>, Daejeon, Republic of Korea
-	</div>
-	<div class="font-light">Ph.D., Industrial Design</div>
-	<div class="font-light text-sm italic">
-		Advisor: <a
-			href="https://galaxytourist.notion.site/Hwajung-Hong-cc10b0291bbe4ca38dbf4882cd687423"
-			target="_blank"
-			rel="noopener noreferrer"
-			class="hover:underline"
-		>
-			Hwajung Hong
-		</a>
-	</div>
-	<div class="font-extralight text-sm">Feb 2025 - Present</div>
-	<!-- SNU -->
-	<div class="mt-2">
-		<b class="font-medium">
-			<a href="https://snu.ac.kr" target="_blank" rel="noopener noreferrer" class="hover:underline">
-				Seoul National University
+			<!-- Email -->
+			<ObfuscatedEmail
+				userCodes={PRIMARY_EMAIL_USER_CODES}
+				domainCodes={PRIMARY_EMAIL_DOMAIN_CODES}
+				className="inline-flex items-end gap-x-1.5"
+				let:email
+				let:isReady
+			>
+				<img alt="email" src={emailIcon} class="w-5 h-5 align-middle" />
+				<span class="font-ibm hover:font-medium hover:underline">{isReady ? email : 'Email'}</span>
+			</ObfuscatedEmail>
+			<!-- LinkedIn -->
+			<a
+				href="https://www.linkedin.com/in/joonyoung-park-487136185"
+				target="_blank"
+				rel="noopener noreferrer"
+				class="inline-flex items-start gap-x-1.5 mt-0.5"
+			>
+				<img alt="LinkedIn" src={linkedin} class="w-5 h-5 align-middle" />
+				<span class="font-ibm hover:font-medium hover:underline">Joonyoung Park</span>
 			</a>
-		</b>, Seoul, Republic of Korea
-	</div>
-	<div class="font-light">
-		B.S., Electrical and Computer Engineering<br />
-		B.A., Information Science and Culture Studies
-	</div>
-	<div class="font-extralight text-sm">Mar 2017 - Feb 2025 *</div>
-	<div class="font-extralight text-sm">* includes a 2-year mandatory military service</div>
-</section>
-
-<!-- Research and work experience section summarizes lab and industry roles. -->
-<section class="mt-10 font-ibm">
-	<h1 class="text-2xl font-medium">RESEARCH & WORK EXPERIENCE</h1>
-
-	<div class="mt-2">
-		<a href="http://hcid.snu.ac.kr/" target="_blank" rel="noopener noreferrer">
-			<b class="font-medium hover:underline"> HCI+d Lab, </b>
-		</a> Seoul National University
-	</div>
-	<div class="font-light">Undergraduate Research Intern</div>
-	<div class="font-light text-sm italic">
-		Advisor: <a
-			href="https://www.hajinlim.com/"
-			target="_blank"
-			rel="noopener noreferrer"
-			class="hover:underline"
-		>
-			Hajin Lim
-		</a>
-	</div>
-	<div class="font-extralight text-sm">Jan 2024 - Dec 2024</div>
-
-	<div class="mt-3">
-		<b class="font-medium hover:underline">
-			<a href="https://www.samsungsem.com/" target="_blank" rel="noopener noreferrer">
-				Samsung Electro-Mechanics
-			</a>
-		</b>, Suwon, Republic of Korea
-	</div>
-	<div class="font-light">Undergraduate Intern</div>
-	<div class="font-extralight text-sm">Jul 2019 - Aug 2019</div>
-</section>
-
-<!-- Publications are grouped by year, with horizontal dividers visually separating each group. -->
-<section class="mt-10 font-ibm">
-	<h1 class="text-2xl font-medium">PUBLICATIONS</h1>
-
-	{#each sortedPublicationYears as year}
-		<!-- Year label acts as the heading for all publications in that group. -->
-		<div class="mt-2 flex items-center">
-			<h2 class="font-medium">{year}</h2>
-			<div class="ml-4 flex-1">
-				<HorizontalLine w="full" my="0" color="bg-black" />
-			</div>
 		</div>
-		{#each groupedPublications[year] as publication}
-			<!-- Titles become external links only when the publication data includes an href. -->
-			{#if publication.href}
-				<div class="mt-2 hover:underline">
-					<a href={publication.href} target="_blank" rel="noopener noreferrer">
-						{publication.title}
+	</section>
+
+	<!-- Education section lists degree history in reverse chronological order. -->
+	<section class="mt-10 font-ibm">
+		<h1 class="text-2xl font-medium cv-indent">EDUCATION</h1>
+		<!-- KAIST -->
+		<div class="cv-entry mt-2">
+			<div class="cv-date">Feb 2025 -<br />Present</div>
+			<div>
+				<div>
+					<b class="font-medium">
+						<a
+							href="https://kaist.ac.kr"
+							target="_blank"
+							rel="noopener noreferrer"
+							class="hover:underline"
+						>
+							KAIST
+						</a>
+					</b>, Daejeon, Republic of Korea
+				</div>
+				<div class="font-light">Ph.D., Industrial Design</div>
+				<div class="font-light text-sm italic">
+					Advisor: <a
+						href="https://galaxytourist.notion.site/Hwajung-Hong-cc10b0291bbe4ca38dbf4882cd687423"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="hover:underline"
+					>
+						Hwajung Hong
 					</a>
 				</div>
-			{:else}
-				<div class="mt-2">{publication.title}</div>
-			{/if}
-			<div class="font-light text-sm italic">
-				<!-- Author segments preserve the original text while underlining Joonyoung Park. -->
-				{#each authorSegments(publication.authors) as segment}
-					{segment.part}
-					{#if segment.highlight}
-						<u><b>{highlightedName}</b></u>
-					{/if}
-				{/each}
 			</div>
-			<div class="font-light text-sm {!publication.award && 'mb-5'}">{publication.venue}</div>
-			{#if publication.award}
-				<!-- Award callout appears inline with an icon for recognized papers. -->
-				<div class="font-regular text-sm flex items-center gap-1 mb-5">
-					<img src={awardIcon} alt="Award" class="h-4" />
-					<span>{publication.award}</span>
+		</div>
+		<!-- SNU -->
+		<div class="cv-entry mt-3">
+			<div class="cv-date">Mar 2017 -<br />Feb 2025 *</div>
+			<div>
+				<div>
+					<b class="font-medium">
+						<a
+							href="https://snu.ac.kr"
+							target="_blank"
+							rel="noopener noreferrer"
+							class="hover:underline"
+						>
+							Seoul National University
+						</a>
+					</b>, Seoul, Republic of Korea
 				</div>
-			{/if}
+				<div class="font-light">
+					B.S., Electrical and Computer Engineering<br />
+					B.A., Information Science and Culture Studies
+				</div>
+				<div class="font-extralight text-sm">* includes a 2-year mandatory military service</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Research and work experience section summarizes lab and industry roles. -->
+	<section class="mt-10 font-ibm">
+		<h1 class="text-2xl font-medium cv-indent">RESEARCH & WORK EXPERIENCE</h1>
+
+		<div class="cv-entry mt-2">
+			<div class="cv-date">Jan 2024 -<br />Dec 2024</div>
+			<div>
+				<div>
+					<a href="http://hcid.snu.ac.kr/" target="_blank" rel="noopener noreferrer">
+						<b class="font-medium hover:underline"> HCI+d Lab, </b>
+					</a> Seoul National University
+				</div>
+				<div class="font-light">Undergraduate Research Intern</div>
+				<div class="font-light text-sm italic">
+					Advisor: <a
+						href="https://www.hajinlim.com/"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="hover:underline"
+					>
+						Hajin Lim
+					</a>
+				</div>
+			</div>
+		</div>
+
+		<div class="cv-entry mt-3">
+			<div class="cv-date">Jul 2019 -<br />Aug 2019</div>
+			<div>
+				<div>
+					<b class="font-medium hover:underline">
+						<a href="https://www.samsungsem.com/" target="_blank" rel="noopener noreferrer">
+							Samsung Electro-Mechanics
+						</a>
+					</b>, Suwon, Republic of Korea
+				</div>
+				<div class="font-light">Undergraduate Intern</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Publications show the year in the date column on the first entry of each year only. -->
+	<section class="mt-10 font-ibm">
+		<h1 class="text-2xl font-medium cv-indent">PUBLICATIONS</h1>
+
+		<!--
+			Spacing follows the rest of the page: 8px below the section heading, 12px between
+			entries, and a wider 20px where a new year starts so the year breaks stand out.
+		-->
+		{#each sortedPublicationYears as year, yearIndex}
+			{#each groupedPublications[year] as publication, index}
+				<div class="cv-entry {index > 0 ? 'mt-3' : yearIndex === 0 ? 'mt-2' : 'mt-5'}">
+					<div class="cv-date">{index === 0 ? year : ''}</div>
+					<div>
+						<!-- Titles become external links only when the publication data includes an href. -->
+						{#if publication.href}
+							<div class="hover:underline">
+								<a href={publication.href} target="_blank" rel="noopener noreferrer">
+									{publication.title}
+								</a>
+							</div>
+						{:else}
+							<div>{publication.title}</div>
+						{/if}
+						<div class="font-light text-sm italic">
+							<!-- Author segments preserve the original text while underlining Joonyoung Park. -->
+							{#each authorSegments(publication.authors) as segment}
+								{segment.part}
+								{#if segment.highlight}
+									<u><b>{highlightedName}</b></u>
+								{/if}
+							{/each}
+						</div>
+						<div class="font-light text-sm">{publication.venue}</div>
+						{#if publication.award}
+							<!-- Award callout appears inline with an icon for recognized papers. -->
+							<div class="font-regular text-sm flex items-center gap-1">
+								<img src={awardIcon} alt="Award" class="h-4" />
+								<span>{publication.award}</span>
+							</div>
+						{/if}
+					</div>
+				</div>
+			{/each}
 		{/each}
-	{/each}
-</section>
+	</section>
 
-<!-- Teaching section separates mentoring and course-assistant responsibilities. -->
-<section class="mt-10 font-ibm">
-	<h1 class="text-2xl font-medium">TEACHING EXPERIENCE</h1>
+	<!-- Teaching section separates mentoring and course-assistant responsibilities. -->
+	<section class="mt-10 font-ibm">
+		<h1 class="text-2xl font-medium cv-indent">TEACHING EXPERIENCE</h1>
 
-	<!-- Mentor -->
-	<div class="mt-2">
-		<b class="font-medium">Graduate Mentor for URP Program, </b> KAIST
-		<div class="font-light text-sm italic">Mentee: Hyunji Huh (ID KAIST)</div>
-		<div class="font-extralight text-sm">Spring 2026</div>
-	</div>
-	<div class="mt-2">
-		<b class="font-medium">Graduate Teaching Assistant, </b> KAIST
-		<div class="font-light mr-1 text-sm">
-			Special Issues in Entrepreneurship & Innovation (KEI580) <span class="font-extralight">
-				Fall 2026</span
-			>
+		<!-- Mentor: dated per mentee under the role heading, like the course rows below. -->
+		<div class="cv-indent mt-2">
+			<b class="font-medium">Graduate Mentor for URP Program, </b> KAIST
 		</div>
-		<div class="font-light mr-1 text-sm">
-			Design Thinking for Startup (KEI560) <span class="font-extralight">
-				Spring 2025 - Spring 2026</span
-			>
+		<div class="cv-entry mt-1">
+			<div class="cv-date">Spring 2026</div>
+			<div class="font-light text-sm italic">Mentee: Hyunji Huh (ID KAIST)</div>
 		</div>
-		<div class="font-light mr-1 text-sm">
-			Photo Techniques (ID218) <span class="font-extralight"> Fall 2025</span>
+
+		<!-- Teaching assistant: one dated line per course under a shared role heading. -->
+		<div class="cv-indent mt-3">
+			<b class="font-medium">Graduate Teaching Assistant, </b> KAIST
 		</div>
-	</div>
-</section>
+		<div class="cv-entry mt-1">
+			<div class="cv-date">Fall 2026</div>
+			<div class="font-light text-sm">Special Issues in Entrepreneurship & Innovation (KEI580)</div>
+		</div>
+		<div class="cv-entry mt-1">
+			<div class="cv-date">Spring 2025 -<br />Spring 2026</div>
+			<div class="font-light text-sm">Design Thinking for Startup (KEI560)</div>
+		</div>
+		<div class="cv-entry mt-1">
+			<div class="cv-date">Fall 2025</div>
+			<div class="font-light text-sm">Photo Techniques (ID218)</div>
+		</div>
+	</section>
 
-<!-- Academic service section records reviewing work without adding extra visual weight. -->
-<section class="mt-10 font-ibm">
-	<h1 class="text-2xl font-medium">ACADEMIC SERVICES</h1>
+	<!-- Academic service section records reviewing work without adding extra visual weight. -->
+	<section class="mt-10 font-ibm">
+		<h1 class="text-2xl font-medium cv-indent">ACADEMIC SERVICES</h1>
 
-	<!-- Reviewer -->
-	<div class="mt-2 flex items-center">
-		<h2 class="font-medium">Reviewer</h2>
-		<!-- <div class="ml-4 flex-1">
-			<HorizontalLine w="full" my="0" color="bg-black/20" />
-		</div> -->
-	</div>
-	<div class="font-light mr-1 text-sm">
-		ACM Conference on Human Factors in Computing Systems (CHI) <span class="font-extralight">
-			2025-2027</span
-		>
-	</div>
-	<div class="font-light mr-1 text-sm">
-		ACM Designing Interactive Systems (DIS) <span class="font-extralight"> 2025-2026</span>
-	</div>
-</section>
+		<!-- Reviewer -->
+		<h2 class="font-medium mt-2 cv-indent">Reviewer</h2>
+		<div class="cv-entry mt-1">
+			<div class="cv-date">2025 - 2027</div>
+			<div class="font-light text-sm">
+				ACM Conference on Human Factors in Computing Systems (CHI)
+			</div>
+		</div>
+		<div class="cv-entry mt-1">
+			<div class="cv-date">2025 - 2026</div>
+			<div class="font-light text-sm">ACM Designing Interactive Systems (DIS)</div>
+		</div>
+	</section>
 
-<!-- Awards and honors section lists recognitions with short explanatory subtitles. -->
-<section class="mt-10 font-ibm">
-	<h1 class="text-2xl font-medium">AWARDS & HONORS</h1>
+	<!-- Awards and honors section lists recognitions with short explanatory subtitles. -->
+	<section class="mt-10 font-ibm">
+		<h1 class="text-2xl font-medium cv-indent">AWARDS & HONORS</h1>
 
-	<div class="mt-2">
-		<b class="font-medium">Honorable Mention Award</b>, ACM CHI
-	</div>
-	<div class="font-light text-sm italic">
-		Selected among the top 5% of the full paper submissions
-	</div>
-	<div class="font-extralight text-sm">2026</div>
+		<div class="cv-entry mt-2">
+			<div class="cv-date">2026</div>
+			<div>
+				<div><b class="font-medium">Honorable Mention Award</b>, ACM CHI</div>
+				<div class="font-light text-sm italic">
+					Selected among the top 5% of the full paper submissions
+				</div>
+			</div>
+		</div>
 
-	<div class="mt-2">
-		<b class="font-medium">Student-Directed Education Grant</b>, Seoul National University
-	</div>
-	<div class="font-light text-sm italic">
-		Awarded a research grant for an outstanding undergraduate research proposal
-	</div>
-	<div class="font-extralight text-sm">2024</div>
+		<div class="cv-entry mt-3">
+			<div class="cv-date">2024</div>
+			<div>
+				<div>
+					<b class="font-medium">Student-Directed Education Grant</b>, Seoul National University
+				</div>
+				<div class="font-light text-sm italic">
+					Awarded a research grant for an outstanding undergraduate research proposal
+				</div>
+			</div>
+		</div>
 
-	<div class="mt-2">
-		<b class="font-medium">Merit-Based Scholarship</b>, Seoul National University
-	</div>
-	<div class="font-light text-sm italic">Undergraduate merit-based scholarship (10%)</div>
-	<div class="font-extralight text-sm">2017</div>
-</section>
+		<div class="cv-entry mt-3">
+			<div class="cv-date">2017</div>
+			<div>
+				<div><b class="font-medium">Merit-Based Scholarship</b>, Seoul National University</div>
+				<div class="font-light text-sm italic">Undergraduate merit-based scholarship (10%)</div>
+			</div>
+		</div>
+	</section>
 
-<section class="pb-20"></section>
+	<section class="pb-20"></section>
+</div>
+
+<style>
+	/*
+	 * Date column layout. On narrow screens the column sits inside the page column.
+	 * From md up there is enough side margin (max-w-xl + 2 × 6rem fits in 768px), so the
+	 * wrapper shifts left by the column width: dates hang in the left margin while
+	 * headings and entry content stay aligned with the rest of the site.
+	 */
+	.cv {
+		--date-col: 5rem;
+	}
+
+	@media (min-width: 768px) {
+		.cv {
+			--date-col: 6rem;
+			margin-left: calc(-1 * var(--date-col));
+		}
+	}
+
+	/* Content that has no date of its own (headings, the contact block) lines up with entry content. */
+	.cv-indent {
+		margin-left: var(--date-col);
+	}
+
+	/* Baseline alignment keeps the small date text level with the first line of the entry. */
+	.cv-entry {
+		display: grid;
+		grid-template-columns: var(--date-col) minmax(0, 1fr);
+		align-items: baseline;
+	}
+
+	.cv-date {
+		padding-right: 1rem;
+		text-align: right;
+		font-size: 0.75rem;
+		line-height: 1rem;
+		font-weight: 200;
+		white-space: nowrap;
+	}
+</style>
