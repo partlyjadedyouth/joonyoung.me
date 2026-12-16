@@ -9,8 +9,8 @@
 	 * "Export .ics" downloads all selected papers in CET (Europe/Berlin).
 	 */
 
-	import { browser } from '$app/environment';
-	import sessionsData from '$lib/data/chi26-sessions.json';
+	import { browser } from '$app/env';
+	import sessionsData from '#lib/data/chi26-sessions.json';
 
 	// ─── Types ────────────────────────────────────────────────────────
 

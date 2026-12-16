@@ -6,13 +6,13 @@
 -->
 
 <script>
-	import ObfuscatedEmail from '$lib/components/ObfuscatedEmail.svelte';
-	import { PRIMARY_EMAIL_DOMAIN_CODES, PRIMARY_EMAIL_USER_CODES } from '$lib/data/contact';
+	import ObfuscatedEmail from '#lib/components/ObfuscatedEmail.svelte';
+	import { PRIMARY_EMAIL_DOMAIN_CODES, PRIMARY_EMAIL_USER_CODES } from '#lib/data/contact.ts';
 
-	// import email from '$lib/images/email.svg';
-	// import github from '$lib/images/github-mark.svg';
-	// import linkedin from '$lib/images/linkedin.png';
-	// import cv from '$lib/images/cv.png';
+	// import email from '#lib/images/email.svg';
+	// import github from '#lib/images/github-mark.svg';
+	// import linkedin from '#lib/images/linkedin.png';
+	// import cv from '#lib/images/cv.png';
 
 	const socialLinks = [
 		{ href: '/about', label: 'CV', external: true },
@@ -36,7 +36,7 @@
 	<!-- Profile pic -->
 	<!-- Re-enabling this needs @sveltejs/enhanced-img reinstalled and re-added to vite.config.ts;
 	     it was dropped since nothing rendered it and it pulled a vulnerable sharp/libvips. -->
-	<!-- <enhanced:img alt="profile pic" src="$lib/images/profile.png" class="w-36 rounded-full" /> -->
+	<!-- <enhanced:img alt="profile pic" src="#lib/images/profile.png" class="w-36 rounded-full" /> -->
 	<!-- Name and affiliation links remain compact so they work as the page's opening signature. -->
 	<h1 class="flex flex-wrap items-baseline gap-x-2 font-semibold font-mono text-2xl">
 		Joonyoung Park

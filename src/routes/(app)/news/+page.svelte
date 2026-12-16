@@ -5,7 +5,7 @@
 -->
 
 <script lang="ts">
-	import NewsSection from '$lib/components/NewsSection.svelte';
+	import NewsSection from '#lib/components/NewsSection.svelte';
 
 	// Route data supplies the full news array from the shared JSON file.
 	let { data } = $props();

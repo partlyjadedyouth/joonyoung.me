@@ -1,5 +1,5 @@
 <script>
-	import Footer from '$lib/components/Footer.svelte';
+	import Footer from '#lib/components/Footer.svelte';
 	/**
 	 * [(chi26-schedule)/chi26-schedule/+layout.svelte]
 	 * Custom layout for the CHI 2026 schedule page.

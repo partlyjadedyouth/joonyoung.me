@@ -7,7 +7,7 @@
 
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import type { Project } from '$lib/utils/definitions';
+import type { Project } from '#lib/utils/definitions.ts';
 
 const projectModules = import.meta.glob('/src/routes/**/index.md', { eager: true });
 

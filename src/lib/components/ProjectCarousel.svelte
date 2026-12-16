@@ -7,8 +7,8 @@
 
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import ProjectContainer from '$lib/components/ProjectContainer.svelte';
-	import type { Project } from '$lib/utils/definitions';
+	import ProjectContainer from '#lib/components/ProjectContainer.svelte';
+	import type { Project } from '#lib/utils/definitions.ts';
 
 	export let projects: Project[] = [];
 

@@ -6,11 +6,11 @@
 -->
 
 <script lang="ts">
-	import type { Project } from '$lib/utils/definitions';
-	import documentIcon from '$lib/images/document.svg';
-	import githubIcon from '$lib/images/github-mark.svg';
-	import linkIcon from '$lib/images/link.svg';
-	import videoIcon from '$lib/images/video.svg';
+	import type { Project } from '#lib/utils/definitions.ts';
+	import documentIcon from '#lib/images/document.svg';
+	import githubIcon from '#lib/images/github-mark.svg';
+	import linkIcon from '#lib/images/link.svg';
+	import videoIcon from '#lib/images/video.svg';
 
 	export let project: Project;
 	export let showLinks = true;

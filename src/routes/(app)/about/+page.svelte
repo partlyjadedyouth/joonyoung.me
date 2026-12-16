@@ -6,15 +6,15 @@
 -->
 
 <script lang="ts">
-	import emailIcon from '$lib/images/email.svg';
-	import browser from '$lib/images/browser.png';
-	import linkedin from '$lib/images/linkedin.png';
-	import awardIcon from '$lib/images/award.png';
-	import LinkContainer from '$lib/components/LinkContainer.svelte';
-	import ObfuscatedEmail from '$lib/components/ObfuscatedEmail.svelte';
-	import HorizontalLine from '$lib/components/HorizontalLine.svelte';
-	import { PRIMARY_EMAIL_DOMAIN_CODES, PRIMARY_EMAIL_USER_CODES } from '$lib/data/contact';
-	import { publications } from '$lib/data/publications';
+	import emailIcon from '#lib/images/email.svg';
+	import browser from '#lib/images/browser.png';
+	import linkedin from '#lib/images/linkedin.png';
+	import awardIcon from '#lib/images/award.png';
+	import LinkContainer from '#lib/components/LinkContainer.svelte';
+	import ObfuscatedEmail from '#lib/components/ObfuscatedEmail.svelte';
+	import HorizontalLine from '#lib/components/HorizontalLine.svelte';
+	import { PRIMARY_EMAIL_DOMAIN_CODES, PRIMARY_EMAIL_USER_CODES } from '#lib/data/contact.ts';
+	import { publications } from '#lib/data/publications.ts';
 
 	// Split author strings so the site owner's name can be highlighted wherever it appears.
 	const highlightedName = 'Joonyoung Park';

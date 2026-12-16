@@ -7,8 +7,8 @@
 -->
 
 <script lang="ts">
-	import LinkContainer from '$lib/components/LinkContainer.svelte';
-	import awardIcon from '$lib/images/award.png';
+	import LinkContainer from '#lib/components/LinkContainer.svelte';
+	import awardIcon from '#lib/images/award.png';
 	import type { PageData } from './$types';
 
 	// Route data includes the URL slug and project frontmatter found on the server.

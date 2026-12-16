@@ -6,9 +6,9 @@
 	 */
 
 	import '../app.css';
-	import { dev } from '$app/environment';
+	import { dev } from '$app/env';
 	import { page } from '$app/state';
-	import Footer from '$lib/components/Footer.svelte';
+	import Footer from '#lib/components/Footer.svelte';
 
 	// Access status and error from the page state (SvelteKit 2 approach)
 	const status = $derived(page.status);

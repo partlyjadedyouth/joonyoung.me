@@ -6,11 +6,11 @@
 -->
 
 <script lang="ts">
-	// import HorizontalLine from '$lib/components/HorizontalLine.svelte';
-	import ProfileContainer from '$lib/components/ProfileContainer.svelte';
-	import NewsSection from '$lib/components/NewsSection.svelte';
-	import ProjectCarousel from '$lib/components/ProjectCarousel.svelte';
-	import newsData from '$lib/data/news.json';
+	// import HorizontalLine from '#lib/components/HorizontalLine.svelte';
+	import ProfileContainer from '#lib/components/ProfileContainer.svelte';
+	import NewsSection from '#lib/components/NewsSection.svelte';
+	import ProjectCarousel from '#lib/components/ProjectCarousel.svelte';
+	import newsData from '#lib/data/news.json';
 
 	// Route data supplies the selected projects gathered from markdown frontmatter.
 	let { data } = $props();

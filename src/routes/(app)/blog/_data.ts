@@ -5,7 +5,7 @@
  * and exposes helpers for archive or limited-list consumers.
  */
 
-import type { BlogPost } from '$lib/utils/definitions';
+import type { BlogPost } from '#lib/utils/definitions.ts';
 
 const blogModules = import.meta.glob('/src/routes/**/index.md', { eager: true });
 

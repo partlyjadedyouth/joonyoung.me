@@ -5,7 +5,7 @@
  * on the site is written in English.
  */
 
-import type { Handle } from '@sveltejs/kit';
+import type { Handle } from '@sveltejs/kit/hooks';
 import { getAllPosts } from './routes/(app)/blog/_data';
 
 const DEFAULT_LANG = 'en';

@@ -6,8 +6,8 @@
 -->
 
 <script lang="ts">
-	import HorizontalLine from '$lib/components/HorizontalLine.svelte';
-	import newsData from '$lib/data/news.json';
+	import HorizontalLine from '#lib/components/HorizontalLine.svelte';
+	import newsData from '#lib/data/news.json';
 
 	type NewsItem = {
 		id: string;

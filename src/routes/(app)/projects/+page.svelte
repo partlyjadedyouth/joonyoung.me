@@ -6,7 +6,7 @@
 -->
 
 <script lang="ts">
-	import ProjectContainer from '$lib/components/ProjectContainer.svelte';
+	import ProjectContainer from '#lib/components/ProjectContainer.svelte';
 
 	// Route data supplies all projects gathered from markdown frontmatter.
 	let { data } = $props();

@@ -5,7 +5,7 @@
  */
 
 import type { PageLoad } from './$types';
-import newsData from '$lib/data/news.json';
+import newsData from '#lib/data/news.json';
 
 type NewsItem = {
 	id: string;

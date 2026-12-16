@@ -7,7 +7,7 @@
 
 import { error } from '@sveltejs/kit';
 import type { EntryGenerator, PageServerLoad } from './$types';
-import type { BlogPost } from '$lib/utils/definitions';
+import type { BlogPost } from '#lib/utils/definitions.ts';
 import { getAllPosts } from '../_data';
 
 // Posts are static markdown, so each one is rendered to HTML at build time and served from the CDN.

@@ -6,7 +6,7 @@
 -->
 
 <script lang="ts">
-	import BlogContainer from '$lib/components/BlogContainer.svelte';
+	import BlogContainer from '#lib/components/BlogContainer.svelte';
 
 	// Route data supplies blog post metadata collected from markdown frontmatter.
 	let { data } = $props();
