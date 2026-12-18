@@ -254,11 +254,15 @@
 
 		<!-- Mentor: dated per mentee under the role heading, like the course rows below. -->
 		<div class="cv-indent mt-2">
-			<b class="font-medium">Graduate Mentor for URP Program, </b> KAIST
+			<b class="font-medium">Graduate Mentor for Undergraduate Research Participation Program, </b> KAIST
 		</div>
 		<div class="cv-entry mt-2 md:mt-1">
-			<div class="cv-date">Spring 2026</div>
-			<div class="font-light text-sm">Mentee: Hyunji Huh (ID KAIST)</div>
+			<div class="cv-date">Spring 2027</div>
+			<div class="font-light text-sm">Yoon Kim (ID KAIST)</div>
+		</div>
+		<div class="cv-entry mt-2 md:mt-1">
+			<div class="cv-date">2026</div>
+			<div class="font-light text-sm">Hyunji Huh (ID KAIST)</div>
 		</div>
 
 		<!-- Teaching assistant: one dated line per course under a shared role heading. -->

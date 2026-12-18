@@ -20,4 +20,4 @@
 
 We were curious what this shift means for **ADHD software developers.** Their traits often became difficulties in conventional programming, where progress depended on staying with one task from start to finish. We wanted to investigate whether the same traits look different once agents carry out the implementation.
 
-We're currently working on this project, and we're hoping to share it with the community soon :)
+This paper has been conditionally accepted to CHI 2027.

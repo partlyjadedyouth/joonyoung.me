@@ -1,5 +1,11 @@
 [
 	{
+		"id": "chi27-accept",
+		"title": "Two papers accepted to CHI 2027",
+		"date": "2026-12-18",
+		"summary": "Our papers on <a href=\"/projects/adhd-vibe-coding\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-medium hover:underline\">ADHD software developers' experiences in vibe coding</a> and on fostering collaborative perspective exchange between ADHD children and their parents have been conditionally accepted to CHI 2027."
+	},
+	{
 		"id": "fol26-attend",
 		"title": "Attended Festival of Learning 2026",
 		"date": "2026-06-29",

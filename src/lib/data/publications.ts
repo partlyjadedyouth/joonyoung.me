@@ -10,6 +10,22 @@ export type Publication = {
 export const publications: Publication[] = [
 	{
 		title:
+			"Whose Abilities, Whose Accountability?: Understanding ADHD Software Developers' Strengths, Burdens, and Steadiness in Vibe Coding",
+		href: '/projects/adhd-vibe-coding',
+		authors: 'Joonyoung Park, Se Hee Kim, Hyunji Huh, Dasom Choi, Hwajung Hong',
+		venue: 'CHI 2027 (conditional acceptance)',
+		year: 2027
+	},
+	{
+		title:
+			'Gapture: Fostering Collaborative Perspective Exchange between Children with ADHD and Their Parents',
+		href: '',
+		authors: 'Hyunji Huh, Joonyoung Park, Se Hee Kim, Hyangkyeong Oh, Hwajung Hong, Dasom Choi',
+		venue: 'CHI 2027 (conditional acceptance)',
+		year: 2027
+	},
+	{
+		title:
 			'"I Choose to Live, for Life Itself": Understanding Agency of Home-Based Care Patients Through Information Practices and Relational Dynamics in Care Networks',
 		href: '/projects/home-care',
 		authors: 'Sung-In Kim*, Joonyoung Park*, Bogoan Kim, Hwajung Hong',
