@@ -306,6 +306,16 @@
 		<h1 class="text-xl md:text-2xl font-medium cv-indent">AWARDS & HONORS</h1>
 
 		<div class="cv-entry mt-2">
+			<div class="cv-date">2027</div>
+			<div>
+				<div><b class="font-medium">Special Recognitions for Outstanding Reviews</b>, ACM CHI</div>
+				<div class="font-light text-sm italic">
+					Awarded by the Program Committee for outstanding review quality and constructive feedback
+				</div>
+			</div>
+		</div>
+
+		<div class="cv-entry mt-2">
 			<div class="cv-date">2026</div>
 			<div>
 				<div><b class="font-medium">Honorable Mention Award</b>, ACM CHI</div>
