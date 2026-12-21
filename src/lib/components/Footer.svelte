@@ -30,6 +30,6 @@
 				SvelteKit
 			</a>
 		</p>
-		<p>Last updated at Dec 18, 2026</p>
+		<p>Last updated at Dec 21, 2026</p>
 	</div>
 </footer>

@@ -2,7 +2,7 @@
 	LinkContainer.svelte
 	Normalizes publication and project resource links into a small icon-plus-label
 	control. The component maps a resource type, such as pdf, video, web, DOI, arXiv,
-	or code, to the appropriate icon and readable label while opening only links to other sites in a new tab.
+	or code, to the appropriate icon and readable label while opening links to other sites and to files in a new tab.
 -->
 
 <script lang="ts">
