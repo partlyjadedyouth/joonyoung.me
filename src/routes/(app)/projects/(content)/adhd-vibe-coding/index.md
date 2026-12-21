@@ -32,6 +32,6 @@ Yet the same interaction also brought **new burdens, and they too arose where vi
 
 ![diary-p18](./diary-p18.png)_P18's day-2 entry about CozyTimer, a web prototype that rewards focused time, describing what they built and why they decided to wrap up for the day._
 
-In response, participants articulated **steadiness** as a value of their own: **raising the floor** by making at least a little progress on low-focus days, and **capping the peaks** by stopping before exhaustion. Rather than leaving this to developers' self-control, we argue that vibe coding tools should share the responsibility. We propose design implications for tools to **preserve branches of nonlinear exploration,** **coordinate agent work with developers' shifting attention,** and **make stopping and returning part of the system's responsibility.**
+In response, participants articulated **steadiness** as a value of their own: **raising the floor** on low-focus days and **capping the peaks** before exhaustion. Thus, we take steadiness as what vibe coding tools should be accountable for, and ground our design implications in it: tools should **preserve branches of nonlinear exploration** and **coordinate agent work with developers' shifting attention** to raise the floor, and **make stopping and returning part of the system's responsibility** to cap the peaks.
 
 This paper has been conditionally accepted to **[CHI 2027](https://chi2027.acm.org/).**
