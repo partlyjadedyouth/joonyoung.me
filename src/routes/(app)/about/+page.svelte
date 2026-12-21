@@ -64,7 +64,8 @@
 			<LinkContainer type="pdf" url="/pdfs/cv.pdf" />
 		</div>
 
-		<div class="flex flex-col">
+		<!-- items-start keeps each link as wide as its text, so the empty space beside it is not clickable. -->
+		<div class="flex flex-col items-start">
 			<!-- Website -->
 			<a href="https://joonyoung.me" class="inline-flex items-end gap-x-1.5">
 				<img
