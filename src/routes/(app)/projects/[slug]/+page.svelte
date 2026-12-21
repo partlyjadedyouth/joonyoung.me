@@ -32,81 +32,7 @@
 
 	// The markdown body is resolved in the universal load function so it is server-rendered.
 	let Content = $derived(data.Content);
-	let postContainerEl = $state<HTMLDivElement | null>(null);
-
-	// Markdown output does not know about the page layout, so direct children receive spacing classes here.
-	function addPaddingToElements() {
-		const container = postContainerEl;
-		if (container) {
-			const children = container.children;
-			for (const child of children) {
-				if (!child.children[0] || child.children[0].tagName !== 'IMG') {
-					child.classList.add('sm:px-10');
-				} else if (child.children[0] && child.children[0].tagName === 'IMG') {
-					child.classList.add('py-5', 'flex', 'flex-col', 'items-center');
-				}
-			}
-		}
-	}
-
-	// Project images become bordered, rounded, and full-width after markdown renders.
-	function formatImages() {
-		const postContainer = postContainerEl;
-		if (postContainer) {
-			const images = postContainer.getElementsByTagName('img');
-			for (let img of images) {
-				img.classList.add('rounded', 'border', 'border-gray-400', 'w-full');
-			}
-		}
-	}
-
-	// Markdown links get the same hover treatment as hand-authored links elsewhere on the site.
-	function addHoverEffectToLinks() {
-		const postContainer = postContainerEl;
-		if (postContainer) {
-			const links = postContainer.getElementsByTagName('a');
-			for (let link of links) {
-				link.classList.add('hover:underline');
-			}
-		}
-	}
-
-	// Image captions generated as emphasized text are centered to match the image presentation.
-	function alignImageCaptionsCenter() {
-		const postContainer = postContainerEl;
-		if (postContainer) {
-			const captions = postContainer.getElementsByTagName('em');
-			for (let caption of captions) {
-				caption.classList.add('align-center');
-			}
-		}
-	}
-
-	// Apply all markdown presentation enhancements in one pass.
-	function setupPage() {
-		addPaddingToElements();
-		formatImages();
-		addHoverEffectToLinks();
-		alignImageCaptionsCenter();
-	}
-
-	// Observe the markdown container because dynamically imported content arrives after initial render.
-	$effect(() => {
-		if (!postContainerEl) {
-			return;
-		}
-
-		const observer = new MutationObserver(() => {
-			setupPage();
-		});
-
-		observer.observe(postContainerEl, { childList: true, subtree: true });
-		setupPage();
-
-		return () => {
-			observer.disconnect();
-		};
-	});
+	// Body spacing, image, and link styles for the markdown live in app.css under #post-container.
 </script>
 
 <svelte:head>
@@ -162,11 +88,7 @@
 
 	<div class="mt-5 font-ibm">
 		<!-- Markdown body renders through the component resolved by the route load function. -->
-		<div
-			class="font-light hyphenate flex flex-col space-y-5"
-			id="post-container"
-			bind:this={postContainerEl}
-		>
+		<div class="font-light hyphenate flex flex-col space-y-5" id="post-container">
 			<Content />
 		</div>
 		<!-- Role summary explains the author's contribution after the project narrative. -->

@@ -1,3 +1,34 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/*
+	Markdown bodies of project and blog posts (#post-container). These rules used to be
+	added as classes by JavaScript after hydration, which made the side padding jump on
+	load; as CSS they apply to the server-rendered HTML from the first paint.
+	:where() keeps the block rule at ID-only specificity so page-level typography rules,
+	such as blockquote and list padding on blog posts, can still override it.
+*/
+@media (min-width: 640px) {
+	#post-container > :where(:not(:has(> img:first-child))) {
+		padding-inline: 2.5rem;
+	}
+}
+
+/* Blocks that start with an image center it with vertical breathing room. */
+#post-container > :where(:has(> img:first-child)) {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding-block: 1.25rem;
+}
+
+#post-container img {
+	width: 100%;
+	border: 1px solid #9ca3af;
+	border-radius: 0.25rem;
+}
+
+#post-container a:hover {
+	text-decoration: underline;
+}

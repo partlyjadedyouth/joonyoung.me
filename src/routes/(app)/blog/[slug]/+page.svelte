@@ -41,55 +41,6 @@
 	let Content = $derived(data.Content);
 	let postContainerEl = $state<HTMLDivElement | null>(null);
 
-	// Markdown child nodes are padded unless the node wraps an image, which gets centered instead.
-	function addPaddingToElements() {
-		const container = postContainerEl;
-		if (container) {
-			const children = container.children;
-			for (const child of children) {
-				if (!child.children[0] || child.children[0].tagName !== 'IMG') {
-					child.classList.add('sm:px-10');
-				} else if (child.children[0] && child.children[0].tagName === 'IMG') {
-					child.classList.add('py-5', 'flex', 'flex-col', 'items-center');
-				}
-			}
-		}
-	}
-
-	// Add shared image styling and fullscreen behavior after markdown content is mounted.
-	function formatImages() {
-		const postContainer = postContainerEl;
-		if (postContainer) {
-			const images = postContainer.getElementsByTagName('img');
-			for (let img of images) {
-				img.classList.add('rounded', 'border', 'border-gray-400', 'w-full', 'cursor-pointer');
-				img.addEventListener('click', handleImageClick);
-			}
-		}
-	}
-
-	// Markdown links get a hover underline to match the rest of the site.
-	function addHoverEffectToLinks() {
-		const postContainer = postContainerEl;
-		if (postContainer) {
-			const links = postContainer.getElementsByTagName('a');
-			for (let link of links) {
-				link.classList.add('hover:underline');
-			}
-		}
-	}
-
-	// Captions are emitted as emphasized text, so this aligns them with the image above.
-	function alignImageCaptionsCenter() {
-		const postContainer = postContainerEl;
-		if (postContainer) {
-			const captions = postContainer.getElementsByTagName('em');
-			for (let caption of captions) {
-				caption.classList.add('align-center');
-			}
-		}
-	}
-
 	// Clicking a post image opens an overlay preview that can be dismissed by clicking anywhere.
 	function handleImageClick(event: MouseEvent) {
 		const img = event.target as HTMLImageElement;
@@ -120,42 +71,23 @@
 		});
 	}
 
-	// Cleanup prevents repeated MutationObserver runs from stacking duplicate image listeners.
-	function cleanup() {
-		const postContainer = postContainerEl;
-		if (postContainer) {
-			const images = postContainer.getElementsByTagName('img');
-			for (let img of images) {
-				img.removeEventListener('click', handleImageClick);
-			}
-		}
-	}
-
-	// Run all post-body enhancements together whenever markdown output changes.
-	function setupPage() {
-		cleanup();
-		addPaddingToElements();
-		formatImages();
-		addHoverEffectToLinks();
-		alignImageCaptionsCenter();
-	}
-
-	// Watch the markdown container because the dynamic component renders asynchronously.
+	// Body spacing, image, and link styles for the markdown live in app.css under #post-container.
+	// Image clicks are delegated from the container, so no per-image listeners need to be attached.
 	$effect(() => {
-		if (!postContainerEl) {
+		const container = postContainerEl;
+		if (!container) {
 			return;
 		}
 
-		const observer = new MutationObserver(() => {
-			setupPage();
-		});
+		const handleClick = (event: MouseEvent) => {
+			if (event.target instanceof HTMLImageElement) {
+				handleImageClick(event);
+			}
+		};
 
-		observer.observe(postContainerEl, { childList: true, subtree: true });
-		setupPage();
-
+		container.addEventListener('click', handleClick);
 		return () => {
-			observer.disconnect();
-			cleanup();
+			container.removeEventListener('click', handleClick);
 		};
 	});
 </script>
@@ -216,6 +148,11 @@
 		font-size: 1.125rem;
 		font-weight: 500;
 		margin-top: 1.5rem;
+	}
+
+	/* Post images open a fullscreen preview on click. */
+	#post-container :global(img) {
+		cursor: pointer;
 	}
 
 	#post-container :global(strong) {
