@@ -3,7 +3,7 @@
 
 	export const metadata = {
 		id: 'adhd-vibe-coding',
-		year: '2027',
+		year: '2026-2027',
 		title:
 			"Whose Abilities, Whose Accountability?: Understanding ADHD Software Developers' Strengths, Burdens, and Steadiness in Vibe Coding",
 		shortTitle: "Understanding ADHD Software Developers' Strengths, Burdens, and Steadiness in Vibe Coding",
