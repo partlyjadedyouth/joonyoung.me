@@ -3,12 +3,14 @@
 
 	export const metadata = {
 		id: 'adhd-vibe-coding',
-		year: '2026',
-		title: "Exploring ADHD Vibe Coders' Experience",
+		year: '2027',
+		title:
+			"Whose Abilities, Whose Accountability?: Understanding ADHD Software Developers' Strengths, Burdens, and Steadiness in Vibe Coding",
+		shortTitle: "Understanding ADHD Software Developers' Strengths, Burdens, and Steadiness in Vibe Coding",
 		description:
-			'A diary study on how ADHD software developers vibe-code',
+			'A diary and interview study on how vibe coding turns ADHD software developers\' traits into strengths, and the new burdens it brings',
 		thumbnail,
-		tags: ['work in progress', 'accessibility', 'vibe coding'],
+		tags: ['CHI27', 'accessibility', 'vibe coding'],
 		role: 'Project leader (Project planning, data collection and analysis, paper writing)',
 		links: []
 	};
@@ -16,8 +18,20 @@
 
 ![ivc](./ivc.png)
 
-**Vibe coding** hands the implementation over to AI agents. The developer describes what they want, and the agent explores the project, edits files, and iterates on the result. This changes what programming asks of a developer: less sustained attention on writing code, more directing and orchestrating agents.
+**Vibe coding** hands the implementation over to AI agents. The developer describes what they want in natural language, and the agent explores the project, edits files, runs the code, and iterates on the result. This shifts programming from writing code to setting directions and orchestrating what agents do.
 
-We were curious what this shift means for **ADHD software developers.** Their traits often became difficulties in conventional programming, where progress depended on staying with one task from start to finish. We wanted to investigate whether the same traits look different once agents carry out the implementation.
+We were curious what this shift means for **ADHD software developers.** In conventional programming, progress depended on sustained attention across every step of implementation, so their traits often surfaced as difficulties: getting started, staying focused through repetitive work, and resuming after interruptions. We wanted to understand how the same traits play out once agents carry out the implementation.
 
-This paper has been conditionally accepted to CHI 2027.
+We asked **19 ADHD software developers** to vibe-code self-selected projects for **3 days while keeping a diary,** and then conducted a 60-minute **debrief interview** with each of them, anchored in moments they had recorded. Each day, participants rated their productivity, fatigue, and sense of agency, and noted memorable moments with screenshots. At the end, they reflected on how their goals and ways of working had changed.
+
+![diary](./diary.png)_A reconstruction of P1's diary: (A) a day-1 entry and (B) the final reflection. Entries were written in Korean and are translated here._
+
+We found that vibe coding **aligned with how participants already worked.** Traits they had long managed as difficulties began to work as strengths. Divergent ideas could quickly become prototypes to compare, instead of plans that never got started. Drifting across tasks became the ability to orchestrate several agent sessions in parallel. Interest-driven focus, which used to break down at repetitive implementation, could now carry projects from an idea all the way to completion. Some participants gained confidence as programmers and took on broader roles at work.
+
+Yet the same interaction also brought **new burdens.** Exploring many ideas and running parallel agents widened what participants had to keep track of, and reviewing piles of records could drain the very interest that kept them going. With no repetitive implementation to break their focus, sessions also lost their natural stopping points, and the fast feedback from AI kept pulling them toward the next prompt. Many kept working until they hit a usage limit or were exhausted.
+
+![diary-p18](./diary-p18.png)_P18's day-2 entry about CozyTimer, a web prototype that rewards focused time, describing what they built and why they decided to wrap up for the day._
+
+In response, participants articulated **steadiness** as a value of their own: **raising the floor** by making at least a little progress on low-focus days, and **capping the peaks** by stopping before exhaustion. Rather than leaving this to developers' self-control, we argue that vibe coding tools should share the responsibility. We propose design implications for tools to **preserve branches of nonlinear exploration,** **coordinate agent work with developers' shifting attention,** and **make stopping and returning part of the system's responsibility.**
+
+This paper has been conditionally accepted to **[CHI 2027](https://chi2027.acm.org/).**

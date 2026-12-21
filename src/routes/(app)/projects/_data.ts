@@ -44,7 +44,7 @@ export const getLatestProjects = (limit: number) => projects.slice(0, limit);
  * Projects featured on the homepage carousel, in display order. Add, remove, or move
  * an id here instead of touching each project's metadata.
  */
-const SELECTED_PROJECT_IDS = ['home-care', 'nore', 'pfcn', 'ischive'];
+const SELECTED_PROJECT_IDS = ['adhd-vibe-coding', 'home-care', 'nore', 'pfcn', 'ischive'];
 
 export const getSelectedProjects = () =>
 	SELECTED_PROJECT_IDS.map((id) => {
