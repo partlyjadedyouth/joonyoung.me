@@ -3,7 +3,7 @@
 		"id": "chi27-accept",
 		"title": "Two papers accepted to CHI 2027",
 		"date": "2026-12-18",
-		"summary": "Our papers on <a href=\"/projects/adhd-vibe-coding\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-medium hover:underline\">ADHD software developers' experiences in vibe coding</a> and on fostering collaborative perspective exchange between ADHD children and their parents have been conditionally accepted to CHI 2027."
+		"summary": "Our papers on <a href=\"/projects/adhd-vibe-coding\" class=\"font-medium hover:underline\">ADHD software developers' experiences in vibe coding</a> and on fostering collaborative perspective exchange between ADHD children and their parents have been conditionally accepted to CHI 2027."
 	},
 	{
 		"id": "fol26-attend",
@@ -15,19 +15,19 @@
 		"id": "chi26-attend",
 		"title": "Attended CHI 2026",
 		"date": "2026-04-13",
-		"summary": "I attended the CHI 2026 conference in Barcelona, Spain and presented our paper <a href=\"/projects/home-care\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-medium hover:underline\">Understanding Agency of Home-Based Care Patients Through Information Practices and Relational Dynamics in Care Networks</a>."
+		"summary": "I attended the CHI 2026 conference in Barcelona, Spain and presented our paper <a href=\"/projects/home-care\" class=\"font-medium hover:underline\">Understanding Agency of Home-Based Care Patients Through Information Practices and Relational Dynamics in Care Networks</a>."
 	},
 	{
 		"id": "chi26-honorable-mention",
 		"title": "Our paper received an Honorable Mention Award at CHI 2026",
 		"date": "2026-03-09",
-		"summary": "Our paper <a href=\"/projects/home-care\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-medium hover:underline\">Understanding Agency of Home-Based Care Patients Through Information Practices and Relational Dynamics in Care Networks</a> has received an Honorable Mention Award at <a href=\"https://chi2026.acm.org/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-medium hover:underline\">CHI 2026</a>."
+		"summary": "Our paper <a href=\"/projects/home-care\" class=\"font-medium hover:underline\">Understanding Agency of Home-Based Care Patients Through Information Practices and Relational Dynamics in Care Networks</a> has received an Honorable Mention Award at <a href=\"https://chi2026.acm.org/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-medium hover:underline\">CHI 2026</a>."
 	},
 	{
 		"id": "chi26-accept",
 		"title": "One paper accepted to CHI 2026",
 		"date": "2026-03-03",
-		"summary": "Our paper <a href=\"/projects/home-care\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-medium hover:underline\">Understanding Agency of Home-Based Care Patients Through Information Practices and Relational Dynamics in Care Networks</a> has been accepted to <a href=\"https://chi2026.acm.org/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-medium hover:underline\">CHI 2026</a>."
+		"summary": "Our paper <a href=\"/projects/home-care\" class=\"font-medium hover:underline\">Understanding Agency of Home-Based Care Patients Through Information Practices and Relational Dynamics in Care Networks</a> has been accepted to <a href=\"https://chi2026.acm.org/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-medium hover:underline\">CHI 2026</a>."
 	},
 	{
 		"id": "scirep25-accept",
@@ -45,13 +45,13 @@
 		"id": "dis25-attend",
 		"title": "Attended DIS 2025",
 		"date": "2025-07-09",
-		"summary": "I presented the paper <a href=\"/projects/nore\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-medium hover:underline\">NoRe: Augmenting Journaling Experience with Generative AI for Music Creation</a> at DIS 2025 in Madeira, Portugal."
+		"summary": "I presented the paper <a href=\"/projects/nore\" class=\"font-medium hover:underline\">NoRe: Augmenting Journaling Experience with Generative AI for Music Creation</a> at DIS 2025 in Madeira, Portugal."
 	},
 	{
 		"id": "dis25-accept",
 		"title": "One paper accepted to DIS 2025",
 		"date": "2025-05-08",
-		"summary": "Our paper <a href=\"/projects/nore\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-medium hover:underline\">NoRe: Augmenting Journaling Experience with Generative AI for Music Creation</a> has been accepted to <a href=\"https://dis.acm.org/2025\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-medium hover:underline\">DIS 2025</a>."
+		"summary": "Our paper <a href=\"/projects/nore\" class=\"font-medium hover:underline\">NoRe: Augmenting Journaling Experience with Generative AI for Music Creation</a> has been accepted to <a href=\"https://dis.acm.org/2025\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-medium hover:underline\">DIS 2025</a>."
 	},
 	{
 		"id": "dxd-join",

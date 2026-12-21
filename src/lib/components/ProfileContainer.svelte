@@ -15,7 +15,7 @@
 	// import cv from '#lib/images/cv.png';
 
 	const socialLinks = [
-		{ href: '/about', label: 'CV', external: true },
+		{ href: '/about', label: 'CV', external: false },
 		{ label: 'Email', obfuscated: true },
 		{
 			href: 'https://www.linkedin.com/in/joonyoung-park-487136185',

@@ -16,6 +16,7 @@
 	import ObfuscatedEmail from '#lib/components/ObfuscatedEmail.svelte';
 	import { PRIMARY_EMAIL_DOMAIN_CODES, PRIMARY_EMAIL_USER_CODES } from '#lib/data/contact.ts';
 	import { publications } from '#lib/data/publications.ts';
+	import { linkTargetAttributes } from '#lib/utils/links.ts';
 
 	// Split author strings so the site owner's name can be highlighted wherever it appears.
 	const highlightedName = 'Joonyoung Park';
@@ -65,12 +66,7 @@
 
 		<div class="flex flex-col">
 			<!-- Website -->
-			<a
-				href="https://joonyoung.me"
-				target="_blank"
-				rel="noopener noreferrer"
-				class="inline-flex items-end gap-x-1.5"
-			>
+			<a href="https://joonyoung.me" class="inline-flex items-end gap-x-1.5">
 				<img
 					alt="Browser icons created by kmg design - Flaticon"
 					src={browser}
@@ -215,10 +211,10 @@
 						{index === 0 ? year : ''}
 					</div>
 					<div>
-						<!-- Titles become external links only when the publication data includes an href. -->
+						<!-- Titles become links only when the publication data includes an href. -->
 						{#if publication.href}
 							<div class="hover:underline">
-								<a href={publication.href} target="_blank" rel="noopener noreferrer">
+								<a href={publication.href} {...linkTargetAttributes(publication.href)}>
 									{publication.title}
 								</a>
 							</div>

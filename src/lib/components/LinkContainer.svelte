@@ -2,7 +2,7 @@
 	LinkContainer.svelte
 	Normalizes publication and project resource links into a small icon-plus-label
 	control. The component maps a resource type, such as pdf, video, web, DOI, arXiv,
-	or code, to the appropriate icon and readable label while always opening externally.
+	or code, to the appropriate icon and readable label while opening only links to other sites in a new tab.
 -->
 
 <script lang="ts">
@@ -10,6 +10,7 @@
 	import link from '#lib/images/link.svg';
 	import video from '#lib/images/video.svg';
 	import github from '#lib/images/github-mark.svg';
+	import { linkTargetAttributes } from '#lib/utils/links.ts';
 	// import cv from '#lib/images/cv.png';
 
 	export let type: string;
@@ -21,7 +22,7 @@
 	icon and text. The fallback branch still renders unknown resource types so content
 	data can introduce new labels without breaking the UI.
 -->
-<a href={url} target="_blank" rel="noopener noreferrer">
+<a href={url} {...linkTargetAttributes(url)}>
 	{#if type === 'pdf'}
 		<div class="flex items-center">
 			<img alt="document" src={document} class="w-3 m-1 pt-1" />

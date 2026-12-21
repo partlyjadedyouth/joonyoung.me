@@ -14,7 +14,7 @@
 	The entire preview is clickable so users can open the post from any part of the
 	card. The border darkens on hover to signal that the card behaves as a link.
 -->
-<a href={`/blog/${id}`} target="_blank" rel="noopener noreferrer">
+<a href={`/blog/${id}`}>
 	<div
 		class="font-ibm container border-gray-400 hover:border-gray-700 border rounded-lg my-4 px-4 py-5"
 	>

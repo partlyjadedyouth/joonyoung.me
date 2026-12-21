@@ -11,6 +11,7 @@
 	import githubIcon from '#lib/images/github-mark.svg';
 	import linkIcon from '#lib/images/link.svg';
 	import videoIcon from '#lib/images/video.svg';
+	import { linkTargetAttributes } from '#lib/utils/links.ts';
 
 	export let project: Project;
 	export let showLinks = true;
@@ -67,12 +68,7 @@
 >
 	{#if linkToProject}
 		<!-- Linked thumbnails make carousel and grid cards easy to open from the image. -->
-		<a
-			href={projectHref}
-			class="block border-b border-gray-300"
-			target="_blank"
-			rel="noopener noreferrer"
-		>
+		<a href={projectHref} class="block border-b border-gray-300">
 			<img
 				alt={cardTitle}
 				src={project.thumbnail}
@@ -92,7 +88,7 @@
 	<!-- Card body keeps descriptive content above optional tags and footer metadata. -->
 	<div class={bodyClass}>
 		{#if linkToProject}
-			<a href={projectHref} class="hover:underline" target="_blank" rel="noopener noreferrer">
+			<a href={projectHref} class="hover:underline">
 				<h2 class={titleClass}>{cardTitle}</h2>
 			</a>
 		{:else}
@@ -120,7 +116,7 @@
 				{#if showLinks && project.links.length > 0}
 					<div class={linkWrapperClass}>
 						{#each project.links as link (`${project.id}-${link.type}-${link.url}`)}
-							<a href={link.url} target="_blank" rel="noopener noreferrer" class={linkClass}>
+							<a href={link.url} {...linkTargetAttributes(link.url)} class={linkClass}>
 								<img src={getLinkIcon(link.type)} alt="" class={linkIconClass} />
 								{getLinkLabel(link.type)}
 							</a>
