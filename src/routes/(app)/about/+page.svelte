@@ -328,7 +328,7 @@
 					<b class="font-medium">Student-Directed Education Grant</b>, Seoul National University
 				</div>
 				<div class="font-light text-sm italic">
-					Awarded a research grant for an outstanding undergraduate research proposal
+					Awarded a research grant for an outstanding research proposal
 				</div>
 			</div>
 		</div>
