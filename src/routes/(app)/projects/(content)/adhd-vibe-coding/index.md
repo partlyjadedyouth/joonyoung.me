@@ -12,7 +12,7 @@
 		thumbnail,
 		tags: ['CHI27', 'accessibility', 'vibe coding'],
 		role: 'Project leader (Project planning, data collection and analysis, paper writing)',
-		links: []
+		links: [{ type: 'arxiv', url: 'https://arxiv.org/abs/2612.34561' }]
 	};
 </script>
 
